@@ -120,7 +120,7 @@ public final class VaultDatabaseCredentialReader: Sendable {
 // MARK: ResourceReader
 
 extension VaultDatabaseCredentialReader: ResourceReader {
-    public func read(url: URL) async throws -> [UInt8] {
+    public func read(url: URL) async throws -> [UInt8]? {
         try await withSpan("read-external-resource") { span in
             do {
                 let credentials: DatabaseCredentials

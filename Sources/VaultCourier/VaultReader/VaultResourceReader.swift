@@ -71,7 +71,7 @@ public final class VaultResourceReader: Sendable {
 // MARK: ResourceReader
 
 extension VaultResourceReader: ResourceReader {
-    public func read(url: URL) async throws -> [UInt8] {
+    public func read(url: URL) async throws -> [UInt8]? {
         try await withSpan("read-external-resource") { span in
             do {
                 let bytes = try await execute(client, url)
