@@ -99,8 +99,6 @@ let defaultTraits: Set<String> = .init([
     DatabaseEngineTrait,
     PostgresDatabasePluginTrait,
     ValkeyDatabasePluginTrait,
-    TransitEngineTrait,
-    PklTrait,
     ConfigProviderTrait
 ].map(\.name))
 
