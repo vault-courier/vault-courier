@@ -99,6 +99,8 @@ let defaultTraits: Set<String> = .init([
     DatabaseEngineTrait,
     PostgresDatabasePluginTrait,
     ValkeyDatabasePluginTrait,
+    TransitEngineTrait,
+    PklTrait,
     ConfigProviderTrait
 ].map(\.name))
 
@@ -111,7 +113,7 @@ traits.insert(
 let package = Package(
     name: "vault-courier",
     platforms: [
-        .macOS(.v15),
+        .macOS(.v26),
         // Experimental platforms
         .iOS(.v18),
         .tvOS(.v16),
@@ -123,13 +125,13 @@ let package = Package(
     ],
     traits: traits,
     dependencies: [
-        .package(url: "https://github.com/apple/swift-openapi-generator.git", from: "1.14.0"),
-        .package(url: "https://github.com/apple/swift-openapi-runtime.git", from: "1.13.0"),
+        .package(url: "https://github.com/apple/swift-openapi-generator.git", from: "1.14.4"),
+        .package(url: "https://github.com/apple/swift-openapi-runtime.git", from: "1.13.4"),
         .package(url: "https://github.com/swift-server/swift-openapi-async-http-client.git", from: "1.5.0"),
-        .package(url: "https://github.com/swift-server/async-http-client.git", from: "1.36.2"),
-        .package(url: "https://github.com/apple/pkl-swift", .upToNextMinor(from: "0.8.2")),
-        .package(url: "https://github.com/apple/swift-log.git", from: "1.15.1"),
-        .package(url: "https://github.com/apple/swift-distributed-tracing.git", from: "1.5.0"),
+        .package(url: "https://github.com/swift-server/async-http-client.git", from: "1.37.1"),
+        .package(url: "https://github.com/apple/pkl-swift", .upToNextMinor(from: "0.11.0")),
+        .package(url: "https://github.com/apple/swift-log.git", from: "1.18.0"),
+        .package(url: "https://github.com/apple/swift-distributed-tracing.git", from: "1.8.0"),
         .package(url: "https://github.com/apple/swift-configuration.git", from: "1.2.0", traits: [.defaults]),
     ],
     targets: [

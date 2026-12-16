@@ -113,7 +113,7 @@ public final class VaultKeyValueReader: Sendable {
 // MARK: ResourceReader
 
 extension VaultKeyValueReader: ResourceReader {
-    public func read(url: URL) async throws -> [UInt8] {
+    public func read(url: URL) async throws -> [UInt8]? {
         try await withSpan("read-external-resource") { span in
             do {
                 let relativePath = url.relativePath.removeSlash()
